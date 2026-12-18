@@ -1,0 +1,148 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.quote-block {
+  @include container;
+  padding-block: $space-16;
+
+  @include respond-to(desktop) {
+    padding-block: $space-20;
+  }
+
+  &__text {
+    max-width: 44rem;
+    font-size: $text-2xl;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: $color-text-primary;
+
+    @include respond-to(tablet) {
+      font-size: $text-4xl;
+    }
+  }
+
+  &__author-row {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    margin-top: $space-6;
+  }
+
+  &__avatar {
+    @include flex-center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: $radius-full;
+    background-color: $color-bg-muted;
+    font-size: $text-xs;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__author {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__role {
+    font-size: $text-xs;
+    color: $color-text-muted;
+  }
+}
+
+.reviews {
+  @include container;
+  padding-bottom: $space-20;
+
+  &__title {
+    max-width: 30rem;
+    font-size: $text-3xl;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: $color-text-primary;
+
+    @include respond-to(tablet) {
+      font-size: $text-5xl;
+    }
+  }
+
+  &__subtitle {
+    max-width: 28rem;
+    margin-top: $space-4;
+    font-size: $text-base;
+    line-height: 1.6;
+    color: $color-text-secondary;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+    margin-top: $space-10;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__more-wrap {
+    margin-top: $space-8;
+    text-align: center;
+  }
+
+  &__more-btn {
+    @include btn-secondary;
+    border-radius: $radius-lg;
+  }
+}
+
+.review-card {
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: $space-5;
+
+  &__quote {
+    font-size: $text-sm;
+    line-height: 1.6;
+    color: $color-text-secondary;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    margin-top: $space-5;
+  }
+
+  &__avatar {
+    @include flex-center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $radius-full;
+    background-color: $color-bg-muted;
+    font-size: $text-xs;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__name {
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__source {
+    font-size: 11px;
+    color: $color-text-muted;
+  }
+}

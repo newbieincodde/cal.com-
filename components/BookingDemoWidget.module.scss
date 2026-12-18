@@ -1,0 +1,524 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.booking-widget {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: $radius-2xl;
+  border: 1px solid $color-border-strong;
+  background-color: $color-bg-surface;
+  box-shadow: $shadow-widget;
+
+  &__macos-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid $color-border;
+    background-color: #141414;
+    padding: 6px $space-4;
+    font-size: 11px;
+    color: $color-text-secondary;
+
+    @include respond-to(tablet) {
+      display: flex;
+    }
+  }
+
+  &__macos-left {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+  }
+
+  &__macos-app {
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__macos-right {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    font-family: $font-mono;
+    font-size: 11px;
+    color: $color-text-muted;
+  }
+
+  &__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid $color-border;
+    background-color: #1a1a1a;
+    padding: $space-2 $space-4;
+  }
+
+  &__dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: $radius-full;
+
+    &--red {
+      background-color: #ef4444;
+    }
+    &--yellow {
+      background-color: #f59e0b;
+    }
+    &--green {
+      background-color: #22c55e;
+    }
+  }
+
+  &__url-bar {
+    border-radius: $radius-sm;
+    border: 1px solid $color-border;
+    background-color: #121212;
+    padding: 3px $space-4;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    color: $color-text-secondary;
+  }
+
+  &__live-badge {
+    display: none;
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $color-success;
+
+    @include respond-to(tablet) {
+      display: inline;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    @include respond-to(desktop) {
+      grid-template-columns: 4fr 5fr 3fr;
+    }
+  }
+
+  &__host {
+    padding: $space-6;
+    border-bottom: 1px solid $color-border;
+
+    @include respond-to(desktop) {
+      border-bottom: none;
+      border-right: 1px solid $color-border;
+    }
+  }
+
+  &__host-header {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+  }
+
+  &__avatar {
+    @include flex-center;
+    width: $space-10;
+    height: $space-10;
+    border-radius: $radius-full;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #ffffff;
+    font-size: $text-sm;
+    font-weight: 700;
+  }
+
+  &__host-name {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-text-secondary;
+  }
+
+  &__event-title {
+    margin-top: $space-4;
+    font-size: $text-xl;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__event-desc {
+    margin-top: $space-2;
+    font-size: $text-sm;
+    line-height: 1.6;
+    color: $color-text-secondary;
+  }
+
+  &__meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin-top: $space-5;
+    font-size: $text-sm;
+    color: $color-text-secondary;
+  }
+
+  &__meta-item {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__durations {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__duration-btn {
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    padding: 3px $space-2;
+    font-size: $text-xs;
+    font-weight: 600;
+    background-color: $color-bg-subtle;
+    color: $color-text-secondary;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $color-border-strong;
+      color: $color-text-primary;
+    }
+
+    &--active {
+      background-color: $color-accent;
+      border-color: $color-accent;
+      color: $color-text-inverse;
+    }
+  }
+
+  &__timezone {
+    width: 100%;
+    border-radius: $radius-sm;
+    border: 1px solid $color-border;
+    background-color: $color-bg-subtle;
+    padding: $space-1 $space-2;
+    font-size: $text-xs;
+    color: $color-text-primary;
+
+    &:focus {
+      outline: none;
+      border-color: $color-border-strong;
+    }
+  }
+
+  &__calendar {
+    padding: $space-6;
+    border-bottom: 1px solid $color-border;
+
+    @include respond-to(desktop) {
+      border-bottom: none;
+      border-right: 1px solid $color-border;
+    }
+  }
+
+  &__cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $space-4;
+  }
+
+  &__cal-month {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__cal-nav {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+  }
+
+  &__cal-nav-btn {
+    @include flex-center;
+    padding: 6px;
+    border: none;
+    border-radius: $radius-sm;
+    background: transparent;
+    color: $color-text-muted;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $color-bg-muted;
+      color: $color-text-primary;
+    }
+  }
+
+  &__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: $space-1;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: $color-text-muted;
+    margin-bottom: $space-2;
+  }
+
+  &__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: $space-1;
+  }
+
+  &__day {
+    @include flex-center;
+    height: 2.25rem;
+    border: none;
+    border-radius: $radius-md;
+    font-size: $text-sm;
+    font-weight: 500;
+    background-color: $color-bg-muted;
+    color: $color-text-primary;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover:not(:disabled) {
+      background-color: $color-border-strong;
+    }
+
+    &--selected {
+      background-color: $color-accent;
+      color: $color-text-inverse;
+      font-weight: 700;
+
+      &:hover:not(:disabled) {
+        background-color: $color-accent-hover;
+      }
+    }
+
+    &--disabled {
+      background: transparent;
+      color: $color-text-disabled;
+      cursor: not-allowed;
+    }
+  }
+
+  &__slots {
+    padding: $space-6;
+  }
+
+  &__slots-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $space-4;
+  }
+
+  &__slots-date {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__format-toggle {
+    display: flex;
+    border-radius: $radius-sm;
+    border: 1px solid $color-border;
+    background-color: $color-bg-subtle;
+    padding: 2px;
+  }
+
+  &__format-btn {
+    border: none;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    background: transparent;
+    color: $color-text-muted;
+    cursor: pointer;
+
+    &--active {
+      background-color: $color-bg-muted;
+      color: $color-text-primary;
+    }
+  }
+
+  &__slots-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-2;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: 1fr;
+      max-height: 16rem;
+      overflow-y: auto;
+      padding-right: $space-1;
+    }
+  }
+
+  &__slot-btn {
+    @include flex-center;
+    gap: 6px;
+    padding: $space-2;
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    background-color: $color-bg-subtle;
+    font-family: $font-mono;
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $color-text-primary;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      border-color: $color-accent;
+      background-color: $color-bg-muted;
+    }
+
+    &--featured {
+      background-color: $color-accent;
+      border-color: $color-accent;
+      color: $color-text-inverse;
+
+      &:hover {
+        background-color: $color-accent-hover;
+      }
+    }
+  }
+
+  &__slot-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: $radius-full;
+    background-color: $color-success;
+  }
+
+  &__form-panel {
+    padding: $space-6;
+
+    @include respond-to(desktop) {
+      grid-column: span 2;
+    }
+  }
+
+  &__form-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: $space-3;
+    margin-bottom: $space-4;
+    border-bottom: 1px solid $color-border;
+    font-size: $text-sm;
+  }
+
+  &__form-summary {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    color: $color-text-secondary;
+  }
+
+  &__back-btn {
+    border: none;
+    background: transparent;
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $color-text-muted;
+    cursor: pointer;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__field-label {
+    display: block;
+    margin-bottom: $space-1;
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__input {
+    width: 100%;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-strong;
+    background-color: $color-bg-subtle;
+    padding: $space-2 $space-3;
+    font-size: $text-sm;
+    color: $color-text-primary;
+
+    &:focus {
+      outline: none;
+      border-color: $color-accent;
+    }
+  }
+
+  &__form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-2;
+    padding-top: $space-2;
+  }
+
+  &__btn-cancel {
+    @include btn-secondary;
+    border-color: transparent;
+  }
+
+  &__btn-submit {
+    @include btn-primary;
+  }
+
+  &__confirmed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: $space-16 $space-6;
+    text-align: center;
+  }
+
+  &__confirmed-icon {
+    @include flex-center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: $space-4;
+    border-radius: $radius-full;
+    background-color: $color-success-bg;
+    color: $color-success;
+  }
+
+  &__confirmed-title {
+    font-size: $text-xl;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__confirmed-desc {
+    max-width: 28rem;
+    margin-top: $space-2;
+    font-size: $text-sm;
+    line-height: 1.6;
+    color: $color-text-secondary;
+  }
+
+  &__reset-btn {
+    @include btn-secondary;
+    margin-top: $space-6;
+  }
+}

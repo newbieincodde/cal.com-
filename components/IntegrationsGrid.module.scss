@@ -1,0 +1,184 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.integrations {
+  @include container;
+  padding-block: $space-16;
+
+  @include respond-to(desktop) {
+    padding-block: $space-24;
+  }
+
+  &__badge {
+    @include pill-badge;
+  }
+
+  &__title {
+    max-width: 34rem;
+    margin-top: $space-4;
+    font-size: $text-3xl;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: $color-text-primary;
+
+    @include respond-to(tablet) {
+      font-size: $text-5xl;
+    }
+  }
+
+  &__subtitle {
+    max-width: 30rem;
+    margin-top: $space-4;
+    font-size: $text-base;
+    line-height: 1.6;
+    color: $color-text-secondary;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+    margin-top: $space-6;
+  }
+
+  &__btn-primary {
+    @include btn-primary;
+    border-radius: $radius-lg;
+    text-decoration: none;
+  }
+
+  &__btn-secondary {
+    @include btn-secondary;
+    border-radius: $radius-lg;
+    text-decoration: none;
+  }
+
+  &__card {
+    @include card-surface;
+    background-color: #161616;
+    margin-top: $space-10;
+    overflow: hidden;
+    padding: $space-6;
+
+    @include respond-to(desktop) {
+      padding: $space-10;
+    }
+  }
+
+  &__hub {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: $space-4;
+    max-width: 42rem;
+    margin-inline: auto;
+    padding-bottom: $space-10;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__center-cal {
+    @include flex-center;
+    justify-self: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: $radius-xl;
+    border: 1px solid #303030;
+    background-color: #1e1e1e;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: $color-text-primary;
+    box-shadow: $shadow-md;
+  }
+
+  &__hub-lines {
+    display: none;
+    position: absolute;
+    inset: 0 0 $space-10 0;
+    width: 100%;
+    height: calc(100% - #{$space-10});
+    pointer-events: none;
+    z-index: 0;
+
+    @include respond-to(tablet) {
+      display: block;
+    }
+  }
+
+  &__spoke-col {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+
+    &--left {
+      align-items: flex-start;
+    }
+
+    &--right {
+      align-items: flex-end;
+    }
+  }
+
+  &__spoke-node {
+    @include flex-center;
+    width: 2.85rem;
+    height: 2.85rem;
+    border-radius: $radius-lg;
+    border: 1px solid #2b2b2b;
+    background-color: #1b1b1b;
+    box-shadow: $shadow-xs;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      transform: scale(1.06);
+      border-color: $color-border-strong;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-6 $space-8;
+    margin-top: $space-10;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.app-row {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+
+  &__icon {
+    @include flex-center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    background-color: $color-bg-subtle;
+    color: $color-text-primary;
+  }
+
+  &__name {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__desc {
+    margin-top: 2px;
+    font-size: $text-xs;
+    line-height: 1.5;
+    color: $color-text-secondary;
+  }
+}

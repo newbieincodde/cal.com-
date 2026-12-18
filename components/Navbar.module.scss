@@ -1,0 +1,220 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.navbar {
+  position: sticky;
+  top: $space-3;
+  z-index: $z-header;
+  padding-inline: $space-4;
+
+  @include respond-to(desktop) {
+    padding-inline: $space-6;
+  }
+
+  &__bar {
+    width: 100%;
+    max-width: $container-max;
+    margin-inline: auto;
+    border-radius: $radius-xl;
+    border: 1px solid $color-border;
+    background-color: rgba(18, 18, 18, 0.88);
+    backdrop-filter: blur(14px);
+    box-shadow: $shadow-sm;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.5rem;
+    padding-inline: $space-4;
+
+    @include respond-to(desktop) {
+      padding-inline: $space-5;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  &__brand-name {
+    font-size: $text-xl;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: $color-text-primary;
+  }
+
+  &__nav {
+    display: none;
+    align-items: center;
+    gap: $space-5;
+
+    @include respond-to(desktop) {
+      display: flex;
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $color-text-secondary;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+
+    &--ai {
+      padding: 5px 10px;
+      border-radius: $radius-md;
+      border: 1px solid $color-border-strong;
+      background-color: $color-bg-subtle;
+      color: $color-text-primary;
+    }
+  }
+
+  &__actions {
+    display: none;
+    align-items: center;
+    gap: $space-4;
+
+    @include respond-to(desktop) {
+      display: flex;
+    }
+  }
+
+  &__sales {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $color-text-secondary;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+  }
+
+  &__avatars {
+    display: flex;
+    align-items: center;
+  }
+
+  &__avatar {
+    @include flex-center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: $radius-full;
+    border: 2px solid #141414;
+    font-size: 10px;
+    font-weight: 700;
+    color: $color-text-primary;
+
+    &--first {
+      background: linear-gradient(135deg, #4b5563, #1f2937);
+      z-index: 2;
+    }
+
+    &--second {
+      margin-left: -8px;
+      background: linear-gradient(135deg, #92400e, #451a03);
+      z-index: 1;
+    }
+  }
+
+  &__btn {
+    &--ghost {
+      font-size: $text-sm;
+      font-weight: 500;
+      color: $color-text-secondary;
+      text-decoration: none;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: $color-text-primary;
+      }
+    }
+
+    &--primary {
+      @include btn-primary;
+      border-radius: $radius-lg;
+      padding: $space-2 $space-4;
+      text-decoration: none;
+    }
+  }
+
+  &__toggle {
+    @include flex-center;
+    padding: $space-2;
+    border-radius: $radius-md;
+    border: none;
+    background: transparent;
+    color: $color-text-primary;
+    cursor: pointer;
+
+    @include respond-to(desktop) {
+      display: none;
+    }
+  }
+
+  &__mobile-menu {
+    border-top: 1px solid $color-border;
+    padding: $space-4;
+
+    @include respond-to(desktop) {
+      display: none;
+    }
+  }
+
+  &__mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__mobile-link {
+    padding: $space-2 $space-3;
+    border-radius: $radius-md;
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $color-text-secondary;
+    text-decoration: none;
+
+    &:hover {
+      background-color: $color-bg-muted;
+      color: $color-text-primary;
+    }
+  }
+
+  &__mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    margin-top: $space-3;
+    padding-top: $space-3;
+    border-top: 1px solid $color-border;
+  }
+
+  &__mobile-btn {
+    &--secondary {
+      @include btn-secondary;
+      width: 100%;
+      text-decoration: none;
+    }
+
+    &--primary {
+      @include btn-primary;
+      width: 100%;
+      text-decoration: none;
+    }
+  }
+}

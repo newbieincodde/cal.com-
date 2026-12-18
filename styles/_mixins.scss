@@ -1,0 +1,105 @@
+@use "variables" as *;
+
+// ==========================================================================
+// Responsive & Layout Mixins (_mixins.scss)
+// ==========================================================================
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == tablet {
+    @media (min-width: $bp-tablet) {
+      @content;
+    }
+  } @else if $breakpoint == desktop {
+    @media (min-width: $bp-desktop) {
+      @content;
+    }
+  } @else if $breakpoint == wide {
+    @media (min-width: $bp-wide) {
+      @content;
+    }
+  } @else if $breakpoint == mobile-only {
+    @media (max-width: #{$bp-tablet - 1px}) {
+      @content;
+    }
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $space-4;
+
+  @include respond-to(tablet) {
+    padding-inline: $space-6;
+  }
+
+  @include respond-to(desktop) {
+    padding-inline: $space-8;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin card-surface {
+  background-color: $color-bg-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+}
+
+@mixin pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+  border: 1px solid $color-border;
+  background-color: $color-bg-subtle;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $color-text-secondary;
+}
+
+@mixin btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  border-radius: $radius-md;
+  background-color: $color-accent;
+  color: $color-text-inverse;
+  font-size: $text-sm;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+
+  &:hover {
+    background-color: $color-accent-hover;
+  }
+}
+
+@mixin btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  border-radius: $radius-md;
+  background-color: $color-bg-subtle;
+  color: $color-text-primary;
+  font-size: $text-sm;
+  font-weight: 600;
+  border: 1px solid $color-border-strong;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background-color: $color-bg-muted;
+  }
+}

@@ -1,0 +1,289 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.events {
+  @include container;
+  padding-block: $space-16;
+
+  @include respond-to(desktop) {
+    padding-block: $space-24;
+  }
+
+  &__pill {
+    @include pill-badge;
+  }
+
+  &__title {
+    max-width: 44rem;
+    margin-top: $space-4;
+    font-size: $text-3xl;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: $color-text-primary;
+
+    @include respond-to(tablet) {
+      font-size: $text-5xl;
+    }
+  }
+
+  &__subtitle {
+    max-width: 34rem;
+    margin-top: $space-4;
+    font-size: $text-base;
+    line-height: 1.6;
+    color: $color-text-secondary;
+  }
+
+  &__btn {
+    @include btn-primary;
+    margin-top: $space-6;
+    border-radius: $radius-lg;
+    text-decoration: none;
+  }
+
+  &__card {
+    @include card-surface;
+    margin-top: $space-10;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-8;
+    padding: $space-6;
+
+    @include respond-to(desktop) {
+      grid-template-columns: 1fr 1fr;
+      padding: $space-10;
+    }
+  }
+
+  &__sentence {
+    font-size: $text-xl;
+    font-weight: 600;
+    line-height: 1.45;
+    color: $color-text-muted;
+
+    @include respond-to(tablet) {
+      font-size: $text-2xl;
+    }
+
+    strong {
+      color: $color-text-primary;
+      text-decoration: underline;
+      text-decoration-style: dashed;
+      text-underline-offset: 6px;
+      text-decoration-color: $color-border-strong;
+    }
+  }
+
+  &__create-btn {
+    @include btn-primary;
+    margin-top: $space-5;
+    border-radius: $radius-md;
+  }
+
+  &__published {
+    margin-top: $space-5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: $radius-lg;
+    border: 1px solid $color-border;
+    background-color: $color-bg-subtle;
+    padding: $space-3 $space-4;
+    font-size: $text-xs;
+  }
+
+  &__preview-card {
+    border-radius: $radius-xl;
+    border: 1px solid $color-border;
+    background-color: #121212;
+    overflow: hidden;
+  }
+
+  &__preview-img {
+    height: 8rem;
+    background: linear-gradient(135deg, #3f3f46 0%, #27272a 50%, #18181b 100%);
+  }
+
+  &__preview-body {
+    padding: $space-5;
+  }
+
+  &__book-btn {
+    @include btn-primary;
+    width: 100%;
+    margin-top: $space-4;
+    border-radius: $radius-md;
+  }
+}
+
+.discover {
+  @include container;
+  padding-block: $space-16;
+
+  @include respond-to(desktop) {
+    padding-block: $space-24;
+  }
+
+  &__title {
+    max-width: 40rem;
+    font-size: $text-3xl;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: $color-text-primary;
+
+    @include respond-to(tablet) {
+      font-size: $text-5xl;
+    }
+  }
+
+  &__subtitle {
+    max-width: 32rem;
+    margin-top: $space-4;
+    font-size: $text-base;
+    line-height: 1.6;
+    color: $color-text-secondary;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+    margin-top: $space-6;
+  }
+
+  &__btn-primary {
+    @include btn-primary;
+    border-radius: $radius-lg;
+    text-decoration: none;
+  }
+
+  &__btn-secondary {
+    @include btn-secondary;
+    border-radius: $radius-lg;
+    text-decoration: none;
+  }
+
+  &__frame {
+    @include card-surface;
+    margin-top: $space-10;
+    padding: $space-6;
+
+    @include respond-to(desktop) {
+      padding: $space-8;
+    }
+  }
+
+  &__heading {
+    text-align: center;
+    font-size: $text-2xl;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__search-bar {
+    margin-top: $space-5;
+    max-width: 42rem;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+    border-radius: $radius-full;
+    border: 1px solid $color-border-strong;
+    background-color: $color-bg-subtle;
+    padding: $space-2 $space-4;
+    font-size: $text-xs;
+    color: $color-text-secondary;
+  }
+
+  &__tabs {
+    display: flex;
+    gap: $space-4;
+    margin-top: $space-6;
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-text-muted;
+  }
+
+  &__tab--active {
+    color: $color-text-primary;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-4;
+    margin-top: $space-4;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.service-card {
+  border-radius: $radius-xl;
+  border: 1px solid $color-border;
+  background-color: #121212;
+  overflow: hidden;
+  padding: $space-4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &__thumb {
+    position: relative;
+    height: 10.5rem;
+    border-radius: $radius-lg;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: $space-5;
+  }
+
+  &__avatar {
+    @include flex-center;
+    position: absolute;
+    left: $space-3;
+    bottom: -0.9rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: $radius-full;
+    border: 2px solid #121212;
+    background-color: #27272a;
+    font-size: 10px;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__title {
+    font-size: $text-sm;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__meta {
+    margin-top: 2px;
+    font-size: 11px;
+    color: $color-text-muted;
+  }
+
+  &__slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: $space-3;
+  }
+
+  &__slot {
+    border-radius: $radius-sm;
+    border: 1px solid $color-border;
+    background-color: $color-bg-surface;
+    padding: 3px 8px;
+    font-family: $font-mono;
+    font-size: 11px;
+    color: $color-text-primary;
+  }
+}

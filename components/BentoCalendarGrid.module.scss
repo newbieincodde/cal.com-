@@ -1,0 +1,359 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.bento {
+  @include container;
+  padding-block: $space-16;
+
+  @include respond-to(desktop) {
+    padding-block: $space-24;
+  }
+
+  &__title {
+    max-width: 34rem;
+    font-size: $text-3xl;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: $color-text-primary;
+
+    @include respond-to(tablet) {
+      font-size: $text-5xl;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-5;
+    margin-top: $space-12;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(12, 1fr);
+    }
+  }
+}
+
+.bento-card {
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: $space-6;
+  grid-column: span 1;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    border-color: $color-border-strong;
+    transform: translateY(-2px);
+  }
+
+  &--wide {
+    @include respond-to(tablet) {
+      grid-column: span 7;
+    }
+  }
+
+  &--narrow {
+    @include respond-to(tablet) {
+      grid-column: span 5;
+    }
+  }
+
+  &--third {
+    @include respond-to(tablet) {
+      grid-column: span 4;
+    }
+  }
+
+  &--two-thirds {
+    @include respond-to(tablet) {
+      grid-column: span 8;
+    }
+  }
+
+  &__stage {
+    min-height: 12.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-lg;
+    background-color: #111111;
+    border: 1px solid #1f1f1f;
+    padding: $space-5;
+  }
+
+  &__footer {
+    margin-top: $space-5;
+  }
+
+  &__title {
+    font-size: $text-base;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__desc {
+    margin-top: 4px;
+    font-size: $text-sm;
+    color: $color-text-secondary;
+  }
+}
+
+.booking-mini {
+  width: 100%;
+  max-width: 24rem;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  background-color: $color-bg-surface;
+  padding: $space-4;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__name {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__slug {
+    margin-left: 6px;
+    font-family: $font-mono;
+    font-size: 11px;
+    color: $color-text-muted;
+  }
+
+  &__toggle {
+    width: 2rem;
+    height: 1.15rem;
+    border-radius: $radius-full;
+    background-color: $color-accent;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: $radius-full;
+      background-color: $color-bg-dark;
+    }
+  }
+
+  &__slots {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: $space-4;
+  }
+
+  &__slot {
+    border-radius: $radius-sm;
+    border: 1px solid $color-border;
+    background-color: $color-bg-subtle;
+    padding: 4px 8px;
+    font-family: $font-mono;
+    font-size: 11px;
+    color: $color-text-primary;
+  }
+}
+
+.routing-mini {
+  width: 100%;
+  max-width: 18rem;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  &__box {
+    border-radius: $radius-lg;
+    border: 1px solid $color-border;
+    background-color: $color-bg-surface;
+    padding: $space-3 $space-4;
+  }
+
+  &__label {
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__select {
+    margin-top: $space-2;
+    width: 100%;
+    border-radius: $radius-sm;
+    border: 1px solid $color-border;
+    background-color: #111111;
+    padding: 6px $space-2;
+    font-size: $text-xs;
+    color: $color-text-muted;
+  }
+
+  &__route {
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    background-color: $color-bg-surface;
+    padding: $space-2 $space-3;
+    text-align: center;
+    font-size: $text-xs;
+    color: $color-text-secondary;
+  }
+}
+
+.round-robin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-5;
+
+  &__member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__avatar {
+    @include flex-center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: $radius-full;
+    border: 2px solid $color-border-strong;
+    background: linear-gradient(135deg, #3f3f46, #18181b);
+    font-size: $text-sm;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__name {
+    margin-top: $space-2;
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__count {
+    font-size: 11px;
+    color: $color-text-muted;
+  }
+}
+
+.workflow-mini {
+  width: 100%;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  &__node {
+    border-radius: $radius-lg;
+    border: 1px solid $color-border;
+    background-color: $color-bg-surface;
+    padding: $space-3 $space-4;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__sub {
+    margin-top: 4px;
+    font-size: 11px;
+    color: $color-text-muted;
+  }
+
+  &__sent {
+    border-radius: $radius-full;
+    background-color: $color-bg-muted;
+    padding: 2px 8px;
+    font-size: 10px;
+    color: $color-text-primary;
+  }
+}
+
+.embed-mini {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-3;
+
+  @include respond-to(desktop) {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  &__code {
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    background-color: #0b0b0b;
+    padding: $space-3;
+    font-family: $font-mono;
+    font-size: 11px;
+    line-height: 1.6;
+    color: $color-text-secondary;
+    overflow-x: auto;
+  }
+
+  &__preview {
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    background-color: $color-bg-surface;
+    padding: $space-3;
+    font-family: $font-mono;
+    font-size: 11px;
+    color: $color-text-muted;
+  }
+}
+
+.instant-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  text-align: center;
+
+  &__avatar {
+    @include flex-center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: $radius-full;
+    background: linear-gradient(135deg, #52525b, #27272a);
+    font-size: $text-xs;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__title {
+    font-size: $text-sm;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__sub {
+    font-size: 11px;
+    color: $color-text-muted;
+  }
+
+  &__btn {
+    margin-top: $space-1;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-strong;
+    background-color: $color-bg-muted;
+    padding: 4px $space-4;
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+}

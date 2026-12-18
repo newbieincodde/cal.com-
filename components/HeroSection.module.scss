@@ -1,0 +1,342 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: $space-16;
+  padding-bottom: $space-20;
+
+  @include respond-to(desktop) {
+    padding-top: $space-20;
+    padding-bottom: $space-24;
+  }
+
+  &__container {
+    @include container;
+  }
+
+  &__header {
+    max-width: 58rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  &__badge {
+    @include pill-badge;
+    padding: 4px $space-3 4px 4px;
+    background-color: #161616;
+    border-color: #292929;
+  }
+
+  &__badge-tag {
+    border-radius: $radius-full;
+    background-color: #262626;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: $color-text-primary;
+    text-transform: uppercase;
+  }
+
+  &__badge-text {
+    color: $color-text-secondary;
+    font-size: $text-xs;
+    font-weight: 500;
+  }
+
+  &__title {
+    margin-top: $space-8;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: $color-text-primary;
+
+    @include respond-to(tablet) {
+      font-size: 3.5rem;
+    }
+
+    @include respond-to(desktop) {
+      font-size: 4.5rem;
+    }
+  }
+
+  &__title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: $space-3;
+    margin-bottom: $space-2;
+  }
+
+  &__photo-pill {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    width: 5.5rem;
+    height: 2.8rem;
+    border-radius: $radius-lg;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background-image: url("/images/hero-people.jpg");
+    background-size: cover;
+    background-position: center;
+    vertical-align: middle;
+    box-shadow: $shadow-sm;
+    transition: transform 0.25s ease;
+
+    &:hover {
+      transform: scale(1.04);
+    }
+
+    @include respond-to(desktop) {
+      width: 6.75rem;
+      height: 3.4rem;
+    }
+  }
+
+  &__booked-pill {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: $radius-lg;
+    border: 1px solid #2e2e2e;
+    background-color: #191919;
+    text-align: left;
+    vertical-align: middle;
+    box-shadow: $shadow-sm;
+  }
+
+  &__booked-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: $color-text-primary;
+    letter-spacing: 0;
+  }
+
+  &__booked-dur {
+    color: $color-text-muted;
+    font-weight: 500;
+  }
+
+  &__booked-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 3px;
+    padding: 2px 6px;
+    border-radius: $radius-sm;
+    background-color: $color-orange-bg;
+    color: $color-orange;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  &__clock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 7px;
+    border-radius: $radius-lg;
+    border: 1px solid #2e2e2e;
+    background-color: #191919;
+    vertical-align: middle;
+    box-shadow: $shadow-sm;
+  }
+
+  &__clock-svg {
+    display: block;
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  &__clock-city {
+    font-family: $font-mono;
+    font-size: 11px;
+    font-weight: 600;
+    color: $color-text-secondary;
+    letter-spacing: 0.06em;
+  }
+
+  &__subtitle {
+    margin-top: $space-5;
+    font-size: $text-base;
+    color: $color-text-secondary;
+
+    @include respond-to(tablet) {
+      font-size: $text-lg;
+    }
+  }
+
+  &__cta-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $space-3;
+    margin-top: $space-8;
+
+    @include respond-to(tablet) {
+      flex-direction: row;
+    }
+  }
+
+  &__oauth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-3;
+    width: 100%;
+    max-width: 17rem;
+    padding: 13px $space-6;
+    border-radius: $radius-lg;
+    font-size: $text-sm;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    &--google {
+      background-color: $color-bg-white;
+      color: $color-text-inverse;
+      border: 1px solid $color-bg-white;
+
+      &:hover {
+        background-color: #e4e4e7;
+      }
+    }
+
+    &--microsoft {
+      background-color: #191919;
+      color: $color-text-primary;
+      border: 1px solid #2e2e2e;
+
+      &:hover {
+        background-color: #242424;
+      }
+    }
+  }
+
+  &__subnote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: $space-5;
+    font-size: $text-xs;
+    color: $color-text-muted;
+
+    strong {
+      color: $color-text-primary;
+      font-weight: 600;
+    }
+  }
+
+  &__agent-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: $radius-sm;
+    border: 1px solid $color-border;
+    background-color: $color-bg-surface;
+    font-family: $font-mono;
+    font-size: 11px;
+    color: $color-text-secondary;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      border-color: $color-border-strong;
+      color: $color-text-primary;
+    }
+  }
+
+  &__ai-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-5;
+    margin-top: $space-4;
+    color: $color-text-secondary;
+  }
+
+  &__ai-icon {
+    @include flex-center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: $radius-full;
+    color: $color-text-secondary;
+    font-size: $text-sm;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+  }
+
+  &__widget-wrap {
+    margin-top: $space-14;
+    border-radius: $radius-2xl;
+    border: 1px solid $color-border;
+    background:
+      radial-gradient(circle at 50% 20%, rgba(161, 161, 170, 0.14), transparent 65%),
+      linear-gradient(180deg, #1b1917 0%, #141414 100%);
+    padding: $space-4;
+
+    @include respond-to(tablet) {
+      margin-top: $space-16;
+      padding: $space-8;
+    }
+
+    @include respond-to(desktop) {
+      padding: $space-10 $space-12;
+    }
+  }
+
+  &__trust {
+    margin-top: $space-16;
+    text-align: center;
+  }
+
+  &__trust-label {
+    font-size: $text-sm;
+    font-weight: 500;
+    color: $color-text-muted;
+  }
+
+  &__trust-logos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    justify-items: center;
+    gap: $space-6 $space-8;
+    max-width: 56rem;
+    margin-inline: auto;
+    margin-top: $space-8;
+
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+
+  &__trust-brand {
+    font-size: $text-base;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $color-text-muted;
+  }
+}

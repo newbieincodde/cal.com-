@@ -1,0 +1,207 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.pricing {
+  border-top: 1px solid $color-border;
+  background-color: $color-bg-surface;
+  padding-block: $space-16;
+
+  @include respond-to(tablet) {
+    padding-block: $space-20;
+  }
+
+  @include respond-to(desktop) {
+    padding-block: $space-24;
+  }
+
+  &__container {
+    @include container;
+  }
+
+  &__header {
+    max-width: 42rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: $text-3xl;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: $color-text-primary;
+
+    @include respond-to(tablet) {
+      font-size: $text-4xl;
+    }
+  }
+
+  &__subtitle {
+    margin-top: $space-3;
+    font-size: $text-base;
+    color: $color-text-secondary;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    margin-top: $space-6;
+    border-radius: $radius-full;
+    border: 1px solid $color-border;
+    background-color: $color-bg-muted;
+    padding: $space-1;
+  }
+
+  &__toggle-btn {
+    border: none;
+    border-radius: $radius-full;
+    padding: 6px $space-4;
+    font-size: $text-xs;
+    font-weight: 600;
+    background: transparent;
+    color: $color-text-secondary;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &--active {
+      background-color: $color-bg-surface;
+      color: $color-text-primary;
+      box-shadow: $shadow-xs;
+    }
+  }
+
+  &__discount {
+    margin-left: $space-1;
+    color: $color-success;
+    font-weight: 700;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-6;
+    margin-top: $space-12;
+
+    @include respond-to(desktop) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: $radius-xl;
+  border: 1px solid $color-border;
+  background-color: $color-bg-subtle;
+  color: $color-text-primary;
+  padding: $space-6;
+
+  @include respond-to(tablet) {
+    padding: $space-8;
+  }
+
+  &--highlighted {
+    border-color: $color-accent;
+    background-color: $color-accent;
+    color: $color-text-inverse;
+    box-shadow: $shadow-widget;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__name {
+    font-size: $text-lg;
+    font-weight: 600;
+  }
+
+  &__badge {
+    border-radius: $radius-full;
+    background-color: rgba($color-bg-surface, 0.15);
+    padding: 2px $space-3;
+    font-size: $text-xs;
+    font-weight: 600;
+    color: $color-text-inverse;
+  }
+
+  &__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: $space-5;
+  }
+
+  &__price {
+    font-size: $text-3xl;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  &__period {
+    font-size: $text-xs;
+    color: $color-text-muted;
+
+    .pricing-card--highlighted & {
+      color: $color-text-inverse-muted;
+    }
+  }
+
+  &__desc {
+    margin-top: $space-3;
+    font-size: $text-sm;
+    line-height: 1.6;
+    color: $color-text-secondary;
+
+    .pricing-card--highlighted & {
+      color: $color-text-inverse-muted;
+    }
+  }
+
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin-top: $space-6;
+    padding: 0;
+    list-style: none;
+    font-size: $text-sm;
+  }
+
+  &__feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-2;
+  }
+
+  &__check {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: $color-text-primary;
+
+    .pricing-card--highlighted & {
+      color: #34d399;
+    }
+  }
+
+  &__cta {
+    @include btn-primary;
+    margin-top: $space-8;
+    width: 100%;
+    padding: $space-3 $space-4;
+    border-radius: $radius-lg;
+    text-decoration: none;
+
+    .pricing-card--highlighted & {
+      background-color: $color-bg-surface;
+      color: $color-text-primary;
+
+      &:hover {
+        background-color: $color-bg-muted;
+      }
+    }
+  }
+}
