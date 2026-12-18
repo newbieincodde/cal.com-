@@ -45,12 +45,12 @@ export default function Navbar() {
             <a href="#demo" className={styles.navbar__sales}>
               <span className={styles.navbar__avatars} aria-hidden="true">
                 <img
-                  src="/images/avatars/avatar-1.jpg"
+                  src="./images/avatars/avatar-1.jpg"
                   alt=""
                   className={`${styles.navbar__avatar} ${styles["navbar__avatar--first"]}`}
                 />
                 <img
-                  src="/images/avatars/avatar-2.jpg"
+                  src="./images/avatars/avatar-2.jpg"
                   alt=""
                   className={`${styles.navbar__avatar} ${styles["navbar__avatar--second"]}`}
                 />

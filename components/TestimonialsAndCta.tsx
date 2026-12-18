@@ -9,7 +9,7 @@ const STORIES = [
     code: "d.",
     company: "Deel",
     headline: "Deel runs its entire company on Cal.com, from sales to support.",
-    image: "/images/story-deel.jpg",
+    image: "./images/story-deel.jpg",
     builtWith:
       "Attribute-based routing, Round-robin, Routing forms, Workflows, Instant meetings",
     metrics: [
@@ -22,7 +22,7 @@ const STORIES = [
     code: "RA",
     company: "Retell AI",
     headline: "Retell AI powers millions of AI phone calls on Cal.com's API.",
-    image: "/images/story-retell.jpg",
+    image: "./images/story-retell.jpg",
     builtWith: "API v2, Atoms, Embeds",
     metrics: [
       { strong: "10M+", label: "calls handled per month" },
@@ -33,7 +33,7 @@ const STORIES = [
     code: "B",
     company: "Storyblok",
     headline: "Storyblok balances demo bookings across 40+ countries.",
-    image: "/images/story-storyblok.jpg",
+    image: "./images/story-storyblok.jpg",
     builtWith: "Fixed round-robin, Teams, Cal Video",
     metrics: [
       { strong: "50%", label: "more demo efficiency" },
@@ -44,7 +44,7 @@ const STORIES = [
     code: "K",
     company: "Kiaora",
     headline: "Kiaora runs mission-critical healthcare scheduling across states.",
-    image: "/images/story-kiaora.jpg",
+    image: "./images/story-kiaora.jpg",
     builtWith: "Routing forms, Teams, Workflows",
     metrics: [
       { strong: "24 hours", label: "of admin work saved per month" },

@@ -73,7 +73,11 @@ export default function HeroSection() {
           <h1 className={styles.hero__title}>
             <span className={styles["hero__title-line"]}>
               <span>Where</span>
-              <span className={styles["hero__photo-pill"]} aria-hidden="true" />
+              <span
+                className={styles["hero__photo-pill"]}
+                style={{ backgroundImage: "url(./images/hero-people.jpg)" }}
+                aria-hidden="true"
+              />
               <span>people</span>
               <span className={styles["hero__booked-pill"]} aria-hidden="true">
                 <span className={styles["hero__booked-top"]}>

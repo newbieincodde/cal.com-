@@ -9,7 +9,7 @@ const SERVICES_BY_DAY = {
     {
       name: "ND Skinlab",
       initials: "NS",
-      image: "/images/discover-skinlab.jpg",
+      image: "./images/discover-skinlab.jpg",
       rating: "★ 5.0 (18) · Skin & spa",
       loc: "Midtown West, New York",
       desc: "Microneedling treatment to smooth skin texture and enhance your natural glow.",
@@ -18,7 +18,7 @@ const SERVICES_BY_DAY = {
     {
       name: "ASMISKIN Studio",
       initials: "AS",
-      image: "/images/discover-asmiskin.jpg",
+      image: "./images/discover-asmiskin.jpg",
       rating: "★ 5.0 (27) · Massage",
       loc: "New York",
       desc: "Evidence-based, personalized skincare by Assema Missanova, RN & Licensed...",
@@ -29,7 +29,7 @@ const SERVICES_BY_DAY = {
     {
       name: "ND Skinlab",
       initials: "NS",
-      image: "/images/discover-skinlab.jpg",
+      image: "./images/discover-skinlab.jpg",
       rating: "★ 5.0 (18) · Skin & spa",
       loc: "Midtown West, New York",
       desc: "Microneedling treatment to smooth skin texture and enhance your natural glow.",
@@ -38,7 +38,7 @@ const SERVICES_BY_DAY = {
     {
       name: "ASMISKIN Studio",
       initials: "AS",
-      image: "/images/discover-asmiskin.jpg",
+      image: "./images/discover-asmiskin.jpg",
       rating: "★ 5.0 (27) · Massage",
       loc: "New York",
       desc: "Evidence-based, personalized skincare by Assema Missanova, RN & Licensed...",
@@ -49,7 +49,7 @@ const SERVICES_BY_DAY = {
     {
       name: "ND Skinlab",
       initials: "NS",
-      image: "/images/discover-skinlab.jpg",
+      image: "./images/discover-skinlab.jpg",
       rating: "★ 5.0 (18) · Skin & spa",
       loc: "Midtown West, New York",
       desc: "Microneedling treatment to smooth skin texture and enhance your natural glow.",
@@ -58,7 +58,7 @@ const SERVICES_BY_DAY = {
     {
       name: "ASMISKIN Studio",
       initials: "AS",
-      image: "/images/discover-asmiskin.jpg",
+      image: "./images/discover-asmiskin.jpg",
       rating: "★ 5.0 (27) · Massage",
       loc: "New York",
       desc: "Evidence-based, personalized skincare by Assema Missanova, RN & Licensed...",
@@ -127,17 +127,17 @@ export default function EventsAndDiscoverSection() {
               <div className="mt-2 flex items-center gap-2">
                 <div className="flex -space-x-2">
                   <img
-                    src="/images/avatars/avatar-4.jpg"
+                    src="./images/avatars/avatar-4.jpg"
                     alt=""
                     className="h-6 w-6 rounded-full border-2 border-[#121212] object-cover"
                   />
                   <img
-                    src="/images/avatars/avatar-5.jpg"
+                    src="./images/avatars/avatar-5.jpg"
                     alt=""
                     className="h-6 w-6 rounded-full border-2 border-[#121212] object-cover"
                   />
                   <img
-                    src="/images/avatars/avatar-6.jpg"
+                    src="./images/avatars/avatar-6.jpg"
                     alt=""
                     className="h-6 w-6 rounded-full border-2 border-[#121212] object-cover"
                   />

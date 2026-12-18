@@ -107,7 +107,13 @@ export default function FeaturesBento() {
             </p>
           </div>
 
-          <div className={styles["visual-card"]}>
+          <div
+            className={styles["visual-card"]}
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, rgba(15, 15, 15, 0.08) 0%, rgba(15, 15, 15, 0.78) 100%), url(./images/case-study-bg.jpg)",
+            }}
+          >
             <div className={styles["visual-card__overlay"]}>
               <div className={styles["visual-card__overlay-top"]}>
                 <span className="inline-flex items-center gap-1.5">
@@ -225,7 +231,7 @@ export default function FeaturesBento() {
                 <aside className={styles["insights-frame__sidebar"]}>
                   <div className={styles["insights-frame__user"]}>
                     <img
-                      src="/images/avatars/avatar-9.jpg"
+                      src="./images/avatars/avatar-9.jpg"
                       alt="Lena Brandt"
                       className={styles["insights-frame__user-avatar"]}
                     />

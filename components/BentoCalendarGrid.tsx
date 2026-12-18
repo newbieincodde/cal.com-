@@ -5,9 +5,9 @@ import { Check, Clock, MessageSquare, Zap } from "lucide-react";
 import styles from "./BentoCalendarGrid.module.scss";
 
 const ROUND_ROBIN_TEAM = [
-  { avatar: "/images/avatars/avatar-4.jpg", name: "Felix", count: "3 this week" },
-  { avatar: "/images/avatars/avatar-5.jpg", name: "Ida", count: "3 this week" },
-  { avatar: "/images/avatars/avatar-6.jpg", name: "Pieter", count: "3 this week" },
+  { avatar: "./images/avatars/avatar-4.jpg", name: "Felix", count: "3 this week" },
+  { avatar: "./images/avatars/avatar-5.jpg", name: "Ida", count: "3 this week" },
+  { avatar: "./images/avatars/avatar-6.jpg", name: "Pieter", count: "3 this week" },
 ];
 
 export default function BentoCalendarGrid() {
@@ -206,7 +206,7 @@ export default function BentoCalendarGrid() {
           <div className={styles["bento-card__stage"]}>
             <div className={styles["instant-mini"]}>
               <img
-                src="/images/avatars/avatar-7.jpg"
+                src="./images/avatars/avatar-7.jpg"
                 alt="Reilly"
                 className={styles["instant-mini__avatar"]}
               />
