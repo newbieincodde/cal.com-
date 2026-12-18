@@ -222,15 +222,11 @@
   }
 
   &__avatar {
-    @include flex-center;
     width: 3rem;
     height: 3rem;
     border-radius: $radius-full;
     border: 2px solid $color-border-strong;
-    background: linear-gradient(135deg, #3f3f46, #18181b);
-    font-size: $text-sm;
-    font-weight: 700;
-    color: $color-text-primary;
+    object-fit: cover;
   }
 
   &__name {
@@ -325,14 +321,11 @@
   text-align: center;
 
   &__avatar {
-    @include flex-center;
     width: 2.5rem;
     height: 2.5rem;
     border-radius: $radius-full;
-    background: linear-gradient(135deg, #52525b, #27272a);
-    font-size: $text-xs;
-    font-weight: 700;
-    color: $color-text-primary;
+    border: 1px solid $color-border-strong;
+    object-fit: cover;
   }
 
   &__title {

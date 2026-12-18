@@ -5,9 +5,9 @@ import { Check, Clock, MessageSquare, Zap } from "lucide-react";
 import styles from "./BentoCalendarGrid.module.scss";
 
 const ROUND_ROBIN_TEAM = [
-  { initials: "F", name: "Felix", count: "3 this week" },
-  { initials: "I", name: "Ida", count: "3 this week" },
-  { initials: "P", name: "Pieter", count: "3 this week" },
+  { avatar: "/images/avatars/avatar-4.jpg", name: "Felix", count: "3 this week" },
+  { avatar: "/images/avatars/avatar-5.jpg", name: "Ida", count: "3 this week" },
+  { avatar: "/images/avatars/avatar-6.jpg", name: "Pieter", count: "3 this week" },
 ];
 
 export default function BentoCalendarGrid() {
@@ -119,9 +119,11 @@ export default function BentoCalendarGrid() {
             <div className={styles["round-robin"]}>
               {ROUND_ROBIN_TEAM.map((m) => (
                 <div key={m.name} className={styles["round-robin__member"]}>
-                  <div className={styles["round-robin__avatar"]}>
-                    {m.initials}
-                  </div>
+                  <img
+                    src={m.avatar}
+                    alt={m.name}
+                    className={styles["round-robin__avatar"]}
+                  />
                   <span className={styles["round-robin__name"]}>{m.name}</span>
                   <span className={styles["round-robin__count"]}>
                     {m.count}
@@ -203,7 +205,11 @@ export default function BentoCalendarGrid() {
         <article className={`${styles["bento-card"]} ${styles["bento-card--third"]}`}>
           <div className={styles["bento-card__stage"]}>
             <div className={styles["instant-mini"]}>
-              <div className={styles["instant-mini__avatar"]}>R</div>
+              <img
+                src="/images/avatars/avatar-7.jpg"
+                alt="Reilly"
+                className={styles["instant-mini__avatar"]}
+              />
               <p className={styles["instant-mini__title"]}>
                 Intro call with Reilly
               </p>

@@ -44,16 +44,16 @@ export default function Navbar() {
           <div className={styles.navbar__actions}>
             <a href="#demo" className={styles.navbar__sales}>
               <span className={styles.navbar__avatars} aria-hidden="true">
-                <span
+                <img
+                  src="/images/avatars/avatar-1.jpg"
+                  alt=""
                   className={`${styles.navbar__avatar} ${styles["navbar__avatar--first"]}`}
-                >
-                  P
-                </span>
-                <span
+                />
+                <img
+                  src="/images/avatars/avatar-2.jpg"
+                  alt=""
                   className={`${styles.navbar__avatar} ${styles["navbar__avatar--second"]}`}
-                >
-                  B
-                </span>
+                />
               </span>
               <span>Talk to sales</span>
             </a>

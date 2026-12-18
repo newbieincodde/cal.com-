@@ -124,14 +124,11 @@
   }
 
   &__avatar {
-    @include flex-center;
     width: $space-10;
     height: $space-10;
     border-radius: $radius-full;
-    background: linear-gradient(135deg, #f97316, #ea580c);
-    color: #ffffff;
-    font-size: $text-sm;
-    font-weight: 700;
+    object-fit: cover;
+    border: 1px solid $color-border-strong;
   }
 
   &__host-name {

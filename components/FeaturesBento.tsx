@@ -224,9 +224,11 @@ export default function FeaturesBento() {
               <div className={styles["insights-frame__body"]}>
                 <aside className={styles["insights-frame__sidebar"]}>
                   <div className={styles["insights-frame__user"]}>
-                    <span className={styles["insights-frame__user-avatar"]}>
-                      LB
-                    </span>
+                    <img
+                      src="/images/avatars/avatar-9.jpg"
+                      alt="Lena Brandt"
+                      className={styles["insights-frame__user-avatar"]}
+                    />
                     <span>Lena Brandt</span>
                   </div>
                   {SIDEBAR_ITEMS.map((item, idx) => (

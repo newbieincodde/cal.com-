@@ -388,14 +388,10 @@
   }
 
   &__user-avatar {
-    @include flex-center;
     width: 1.25rem;
     height: 1.25rem;
     border-radius: $radius-full;
-    background: linear-gradient(135deg, #f59e0b, #b45309);
-    font-size: 9px;
-    font-weight: 700;
-    color: #ffffff;
+    object-fit: cover;
   }
 
   &__nav-item {

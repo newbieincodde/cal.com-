@@ -30,14 +30,10 @@
   }
 
   &__avatar {
-    @include flex-center;
     width: 2.5rem;
     height: 2.5rem;
     border-radius: $radius-full;
-    background-color: $color-bg-muted;
-    font-size: $text-xs;
-    font-weight: 700;
-    color: $color-text-primary;
+    object-fit: cover;
   }
 
   &__author {
@@ -124,15 +120,11 @@
   }
 
   &__avatar {
-    @include flex-center;
     flex-shrink: 0;
     width: 2.25rem;
     height: 2.25rem;
     border-radius: $radius-full;
-    background-color: $color-bg-muted;
-    font-size: $text-xs;
-    font-weight: 700;
-    color: $color-text-primary;
+    object-fit: cover;
   }
 
   &__name {

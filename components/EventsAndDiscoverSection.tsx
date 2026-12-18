@@ -124,9 +124,28 @@ export default function EventsAndDiscoverSection() {
               <h3 className="mt-1 text-lg font-bold text-white">
                 Design meetup in Bangkok
               </h3>
-              <p className="mt-1 text-xs text-zinc-400">
-                {40 - seatsLeft} going, {seatsLeft} of 40 seats left
-              </p>
+              <div className="mt-2 flex items-center gap-2">
+                <div className="flex -space-x-2">
+                  <img
+                    src="/images/avatars/avatar-4.jpg"
+                    alt=""
+                    className="h-6 w-6 rounded-full border-2 border-[#121212] object-cover"
+                  />
+                  <img
+                    src="/images/avatars/avatar-5.jpg"
+                    alt=""
+                    className="h-6 w-6 rounded-full border-2 border-[#121212] object-cover"
+                  />
+                  <img
+                    src="/images/avatars/avatar-6.jpg"
+                    alt=""
+                    className="h-6 w-6 rounded-full border-2 border-[#121212] object-cover"
+                  />
+                </div>
+                <p className="text-xs text-zinc-400">
+                  {40 - seatsLeft} going, {seatsLeft} of 40 seats left
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={handleBookSeat}

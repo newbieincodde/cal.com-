@@ -174,7 +174,11 @@ export default function BookingDemoWidget() {
         <div className={styles["booking-widget__grid"]}>
           <div className={styles["booking-widget__host"]}>
             <div className={styles["booking-widget__host-header"]}>
-              <div className={styles["booking-widget__avatar"]}>RA</div>
+              <img
+                src="/images/avatars/avatar-3.jpg"
+                alt="Rick Astley"
+                className={styles["booking-widget__avatar"]}
+              />
               <p className={styles["booking-widget__host-name"]}>Rick Astley</p>
             </div>
 
